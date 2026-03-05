@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kyoCat Place - 猫の楽園</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Toggle Buttons -->
+  <div class="toggle-group">
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="テーマ切り替え">
+      <span class="icon-moon">&#127769;</span>
+      <span class="icon-sun">&#9728;&#65039;</span>
+    </button>
+    <button class="lang-toggle" onclick="toggleLang()" aria-label="言語切り替え">
+      <span id="lang-label">EN</span>
+    </button>
+  </div>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>kyo<span>Cat</span> Place</h1>
+      <p class="tagline" data-i18n="tagline">すべての場所が、猫の居場所。</p>
+    </div>
+  </header>
+
+  <!-- Nav -->
+  <nav>
+    <ul>
+      <li><a href="#welcome" data-i18n="nav-welcome">ようこそ</a></li>
+      <li><a href="#featured" data-i18n="nav-featured">注目の猫</a></li>
+      <li><a href="#gallery" data-i18n="nav-gallery">ギャラリー</a></li>
+      <li><a href="#grid" data-i18n="nav-grid">猫グリッド</a></li>
+      <li><a href="#why" data-i18n="nav-why">kyoCatの魅力</a></li>
+      <li><a href="#visit" data-i18n="nav-visit">アクセス</a></li>
+    </ul>
+  </nav>
+
+  <!-- Welcome -->
+  <section id="welcome">
+    <h2 data-i18n="welcome-title">kyoCat Placeへようこそ</h2>
+    <p class="section-intro" data-i18n="welcome-intro">
+      kyoCat Placeは、猫好きのための究極の楽園です。愛らしい猫たちを眺めたり、
+      新しい毛むくじゃらの相棒を見つけたり、猫だらけの居心地の良い空間でくつろいだり
+      &mdash; ここはまさに、あなたのための場所です。
+    </p>
+  </section>
+
+  <div class="paw-divider">&#128062; &#128062; &#128062;</div>
+
+  <!-- Featured Cats -->
+  <section id="featured">
+    <h2 data-i18n="featured-title">注目の猫たち</h2>
+    <table class="cat-table">
+      <thead>
+        <tr>
+          <th data-i18n="th-name">名前</th>
+          <th data-i18n="th-breed">品種</th>
+          <th data-i18n="th-personality">性格</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cat-name" data-i18n="cat1-name">もち</td>
+          <td data-i18n="cat1-breed">スコティッシュフォールド</td>
+          <td data-i18n="cat1-personality">眠りんぼう &amp; 甘えん坊</td>
+        </tr>
+        <tr>
+          <td class="cat-name" data-i18n="cat2-name">みかん</td>
+          <td data-i18n="cat2-breed">茶トラ</td>
+          <td data-i18n="cat2-personality">やんちゃ &amp; 食いしん坊</td>
+        </tr>
+        <tr>
+          <td class="cat-name" data-i18n="cat3-name">かげ</td>
+          <td data-i18n="cat3-breed">黒猫</td>
+          <td data-i18n="cat3-personality">ミステリアス &amp; 気品あり</td>
+        </tr>
+        <tr>
+          <td class="cat-name" data-i18n="cat4-name">ビスケット</td>
+          <td data-i18n="cat4-breed">ラグドール</td>
+          <td data-i18n="cat4-personality">もふもふ &amp; ドラマチック</td>
+        </tr>
+        <tr>
+          <td class="cat-name" data-i18n="cat5-name">ペッパー</td>
+          <td data-i18n="cat5-breed">ハチワレ</td>
+          <td data-i18n="cat5-personality">ツンデレ &amp; フォトジェニック</td>
+        </tr>
+        <tr>
+          <td class="cat-name" data-i18n="cat6-name">のり</td>
+          <td data-i18n="cat6-breed">シャム猫</td>
+          <td data-i18n="cat6-personality">おしゃべり &amp; 自己主張強め</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="paw-divider">&#128062; &#128062; &#128062;</div>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <h2 data-i18n="gallery-title">猫ギャラリー</h2>
+
+    <div class="gallery-section">
+      <h3 data-i18n="gallery-lounging">くつろぎ猫</h3>
+      <div class="gallery-row">
+        <div class="gallery-card">
+          <img src="https://placecats.com/800/500" alt="ソファでくつろぐ猫" loading="lazy">
+          <div class="card-label" data-i18n="label-couch">ソファでごろん</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://placecats.com/801/500" alt="毛布の上の眠り猫" loading="lazy">
+          <div class="card-label" data-i18n="label-blanket">毛布でうとうと</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://placecats.com/800/501" alt="日向で伸びる猫" loading="lazy">
+          <div class="card-label" data-i18n="label-sun">日向ぼっこ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-section">
+      <h3 data-i18n="gallery-playful">遊び猫</h3>
+      <div class="gallery-row">
+        <div class="gallery-card">
+          <img src="https://placecats.com/802/500" alt="おもちゃで遊ぶ猫" loading="lazy">
+          <div class="card-label" data-i18n="label-toy">おもちゃ大好き</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://placecats.com/800/502" alt="飛びかかる子猫" loading="lazy">
+          <div class="card-label" data-i18n="label-pounce">ジャンプ！</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://placecats.com/803/500" alt="じゃれ合う猫たち" loading="lazy">
+          <div class="card-label" data-i18n="label-wrestle">猫プロレス</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-section">
+      <h3 data-i18n="gallery-majestic">気品猫</h3>
+      <div class="gallery-row">
+        <div class="gallery-card">
+          <img src="https://placecats.com/804/500" alt="堂々と座る猫" loading="lazy">
+          <div class="card-label" data-i18n="label-regal">王者の風格</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://placecats.com/800/503" alt="窓の外を眺める猫" loading="lazy">
+          <div class="card-label" data-i18n="label-window">窓辺の哲学者</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://placecats.com/805/500" alt="もふもふ猫のポートレート" loading="lazy">
+          <div class="card-label" data-i18n="label-fluffy">もふもふポートレート</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-section">
+      <h3 data-i18n="gallery-kittens">子猫</h3>
+      <div class="gallery-row">
+        <div class="gallery-card">
+          <img src="https://placecats.com/806/500" alt="大きな目の子猫" loading="lazy">
+          <div class="card-label" data-i18n="label-eyes">おめめキラキラ</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://placecats.com/800/504" alt="かごの中の子猫" loading="lazy">
+          <div class="card-label" data-i18n="label-basket">かごの中のベビー</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://placecats.com/807/500" alt="あくびする子猫" loading="lazy">
+          <div class="card-label" data-i18n="label-yawn">大あくび</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="paw-divider">&#128062; &#128062; &#128062;</div>
+
+  <!-- Cat Grid -->
+  <section id="grid">
+    <h2 data-i18n="grid-title">猫グリッド</h2>
+    <div class="cat-grid">
+      <div class="cat-grid-item"><img src="https://placecats.com/300/300" alt="猫 1" loading="lazy"></div>
+      <div class="cat-grid-item"><img src="https://placecats.com/301/300" alt="猫 2" loading="lazy"></div>
+      <div class="cat-grid-item"><img src="https://placecats.com/300/301" alt="猫 3" loading="lazy"></div>
+      <div class="cat-grid-item"><img src="https://placecats.com/302/300" alt="猫 4" loading="lazy"></div>
+      <div class="cat-grid-item"><img src="https://placecats.com/300/302" alt="猫 5" loading="lazy"></div>
+      <div class="cat-grid-item"><img src="https://placecats.com/303/300" alt="猫 6" loading="lazy"></div>
+      <div class="cat-grid-item"><img src="https://placecats.com/304/300" alt="猫 7" loading="lazy"></div>
+      <div class="cat-grid-item"><img src="https://placecats.com/300/303" alt="猫 8" loading="lazy"></div>
+      <div class="cat-grid-item"><img src="https://placecats.com/305/300" alt="猫 9" loading="lazy"></div>
+    </div>
+  </section>
+
+  <div class="paw-divider">&#128062; &#128062; &#128062;</div>
+
+  <!-- Why -->
+  <section id="why">
+    <h2 data-i18n="why-title">kyoCat Placeの魅力</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">&#128049;</div>
+        <div>
+          <h4 data-i18n="why1-title">猫だらけ</h4>
+          <p data-i18n="why1-desc">どこを見ても猫、猫、猫。すべての棚、窓辺、ソファに猫がいます。</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#128716;</div>
+        <div>
+          <h4 data-i18n="why2-title">癒しの空間</h4>
+          <p data-i18n="why2-desc">あたたかい毛布、やさしいゴロゴロ音、ストレスゼロ。究極のリラックス空間です。</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#128150;</div>
+        <div>
+          <h4 data-i18n="why3-title">里親募集</h4>
+          <p data-i18n="why3-desc">すべての猫に愛のある家庭を。里親プログラムについてご紹介します。</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#129309;</div>
+        <div>
+          <h4 data-i18n="why4-title">コミュニティ</h4>
+          <p data-i18n="why4-desc">猫好き仲間とつながろう。写真やエピソード、猫ミームを共有しましょう。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="visit" id="visit">
+    <h2 data-i18n="visit-title">アクセス</h2>
+    <p><strong>kyoCat Place</strong></p>
+    <p data-i18n="visit-hours">毎日営業中。猫に休日はありません。</p>
+    <p class="quote" data-i18n="visit-quote">「猫を選ぶのではない。猫があなたを選ぶのだ。」</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p data-i18n="footer">愛と猫毛でつくりました。 &copy; 2026 kyoCat Place</p>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/theme.js"></script>
+  <script src="js/i18n.js"></script>
+
+  <!-- Inline fallback translations (for file:// protocol where XHR fails) -->
+  <script>
+    if (Object.keys(translations).length === 0) {
+      translations.ja = {"tagline":"\u3059\u3079\u3066\u306e\u5834\u6240\u304c\u3001\u732b\u306e\u5c45\u5834\u6240\u3002","nav-welcome":"\u3088\u3046\u3053\u305d","nav-featured":"\u6ce8\u76ee\u306e\u732b","nav-gallery":"\u30ae\u30e3\u30e9\u30ea\u30fc","nav-grid":"\u732b\u30b0\u30ea\u30c3\u30c9","nav-why":"kyoCat\u306e\u9b45\u529b","nav-visit":"\u30a2\u30af\u30bb\u30b9","welcome-title":"kyoCat Place\u3078\u3088\u3046\u3053\u305d","welcome-intro":"kyoCat Place\u306f\u3001\u732b\u597d\u304d\u306e\u305f\u3081\u306e\u7a76\u6975\u306e\u697d\u5712\u3067\u3059\u3002\u611b\u3089\u3057\u3044\u732b\u305f\u3061\u3092\u773a\u3081\u305f\u308a\u3001\u65b0\u3057\u3044\u6bdb\u3080\u304f\u3058\u3083\u3089\u306e\u76f8\u68d2\u3092\u898b\u3064\u3051\u305f\u308a\u3001\u732b\u3060\u3089\u3051\u306e\u5c45\u5fc3\u5730\u306e\u826f\u3044\u7a7a\u9593\u3067\u304f\u3064\u308d\u3044\u3060\u308a \u2014 \u3053\u3053\u306f\u307e\u3055\u306b\u3001\u3042\u306a\u305f\u306e\u305f\u3081\u306e\u5834\u6240\u3067\u3059\u3002","featured-title":"\u6ce8\u76ee\u306e\u732b\u305f\u3061","th-name":"\u540d\u524d","th-breed":"\u54c1\u7a2e","th-personality":"\u6027\u683c","cat1-name":"\u3082\u3061","cat1-breed":"\u30b9\u30b3\u30c6\u30a3\u30c3\u30b7\u30e5\u30d5\u30a9\u30fc\u30eb\u30c9","cat1-personality":"\u7720\u308a\u3093\u307c\u3046 & \u7518\u3048\u3093\u574a","cat2-name":"\u307f\u304b\u3093","cat2-breed":"\u8336\u30c8\u30e9","cat2-personality":"\u3084\u3093\u3061\u3083 & \u98df\u3044\u3057\u3093\u574a","cat3-name":"\u304b\u3052","cat3-breed":"\u9ed2\u732b","cat3-personality":"\u30df\u30b9\u30c6\u30ea\u30a2\u30b9 & \u6c17\u54c1\u3042\u308a","cat4-name":"\u30d3\u30b9\u30b1\u30c3\u30c8","cat4-breed":"\u30e9\u30b0\u30c9\u30fc\u30eb","cat4-personality":"\u3082\u3075\u3082\u3075 & \u30c9\u30e9\u30de\u30c1\u30c3\u30af","cat5-name":"\u30da\u30c3\u30d1\u30fc","cat5-breed":"\u30cf\u30c1\u30ef\u30ec","cat5-personality":"\u30c4\u30f3\u30c7\u30ec & \u30d5\u30a9\u30c8\u30b8\u30a7\u30cb\u30c3\u30af","cat6-name":"\u306e\u308a","cat6-breed":"\u30b7\u30e3\u30e0\u732b","cat6-personality":"\u304a\u3057\u3083\u3079\u308a & \u81ea\u5df1\u4e3b\u5f35\u5f37\u3081","gallery-title":"\u732b\u30ae\u30e3\u30e9\u30ea\u30fc","gallery-lounging":"\u304f\u3064\u308d\u304e\u732b","label-couch":"\u30bd\u30d5\u30a1\u3067\u3054\u308d\u3093","label-blanket":"\u6bdb\u5e03\u3067\u3046\u3068\u3046\u3068","label-sun":"\u65e5\u5411\u307c\u3063\u3053","gallery-playful":"\u904a\u3073\u732b","label-toy":"\u304a\u3082\u3061\u3083\u5927\u597d\u304d","label-pounce":"\u30b8\u30e3\u30f3\u30d7\uff01","label-wrestle":"\u732b\u30d7\u30ed\u30ec\u30b9","gallery-majestic":"\u6c17\u54c1\u732b","label-regal":"\u738b\u8005\u306e\u98a8\u683c","label-window":"\u7a93\u8fba\u306e\u54f2\u5b66\u8005","label-fluffy":"\u3082\u3075\u3082\u3075\u30dd\u30fc\u30c8\u30ec\u30fc\u30c8","gallery-kittens":"\u5b50\u732b","label-eyes":"\u304a\u3081\u3081\u30ad\u30e9\u30ad\u30e9","label-basket":"\u304b\u3054\u306e\u4e2d\u306e\u30d9\u30d3\u30fc","label-yawn":"\u5927\u3042\u304f\u3073","grid-title":"\u732b\u30b0\u30ea\u30c3\u30c9","why-title":"kyoCat Place\u306e\u9b45\u529b","why1-title":"\u732b\u3060\u3089\u3051","why1-desc":"\u3069\u3053\u3092\u898b\u3066\u3082\u732b\u3001\u732b\u3001\u732b\u3002\u3059\u3079\u3066\u306e\u68da\u3001\u7a93\u8fba\u3001\u30bd\u30d5\u30a1\u306b\u732b\u304c\u3044\u307e\u3059\u3002","why2-title":"\u7652\u3057\u306e\u7a7a\u9593","why2-desc":"\u3042\u305f\u305f\u304b\u3044\u6bdb\u5e03\u3001\u3084\u3055\u3057\u3044\u30b4\u30ed\u30b4\u30ed\u97f3\u3001\u30b9\u30c8\u30ec\u30b9\u30bc\u30ed\u3002\u7a76\u6975\u306e\u30ea\u30e9\u30c3\u30af\u30b9\u7a7a\u9593\u3067\u3059\u3002","why3-title":"\u91cc\u89aa\u52df\u96c6","why3-desc":"\u3059\u3079\u3066\u306e\u732b\u306b\u611b\u306e\u3042\u308b\u5bb6\u5ead\u3092\u3002\u91cc\u89aa\u30d7\u30ed\u30b0\u30e9\u30e0\u306b\u3064\u3044\u3066\u3054\u7d39\u4ecb\u3057\u307e\u3059\u3002","why4-title":"\u30b3\u30df\u30e5\u30cb\u30c6\u30a3","why4-desc":"\u732b\u597d\u304d\u4ef2\u9593\u3068\u3064\u306a\u304c\u308d\u3046\u3002\u5199\u771f\u3084\u30a8\u30d4\u30bd\u30fc\u30c9\u3001\u732b\u30df\u30fc\u30e0\u3092\u5171\u6709\u3057\u307e\u3057\u3087\u3046\u3002","visit-title":"\u30a2\u30af\u30bb\u30b9","visit-hours":"\u6bce\u65e5\u55b6\u696d\u4e2d\u3002\u732b\u306b\u4f11\u65e5\u306f\u3042\u308a\u307e\u305b\u3093\u3002","visit-quote":"\u300c\u732b\u3092\u9078\u3076\u306e\u3067\u306f\u306a\u3044\u3002\u732b\u304c\u3042\u306a\u305f\u3092\u9078\u3076\u306e\u3060\u3002\u300d","footer":"\u611b\u3068\u732b\u6bdb\u3067\u3064\u304f\u308a\u307e\u3057\u305f\u3002 &copy; 2026 kyoCat Place"};
+      translations.en = {"tagline":"Where every corner is a cat corner.","nav-welcome":"Welcome","nav-featured":"Featured Cats","nav-gallery":"Gallery","nav-grid":"Cat Grid","nav-why":"Why kyoCat?","nav-visit":"Visit Us","welcome-title":"Welcome to kyoCat Place","welcome-intro":"kyoCat Place is the ultimate haven for cat lovers. Whether you\u2019re here to browse adorable felines, find your next furry companion, or simply bask in the cozy vibes of wall-to-wall cats \u2014 you\u2019ve come to the right place.","featured-title":"Featured Cats","th-name":"Name","th-breed":"Breed","th-personality":"Personality","cat1-name":"Mochi","cat1-breed":"Scottish Fold","cat1-personality":"Sleepy & cuddly","cat2-name":"Tangerine","cat2-breed":"Orange Tabby","cat2-personality":"Chaotic & hungry","cat3-name":"Shadow","cat3-breed":"Black Shorthair","cat3-personality":"Mysterious & elegant","cat4-name":"Biscuit","cat4-breed":"Ragdoll","cat4-personality":"Fluffy & dramatic","cat5-name":"Pepper","cat5-breed":"Tuxedo","cat5-personality":"Sassy & photogenic","cat6-name":"Nori","cat6-breed":"Siamese","cat6-personality":"Vocal & opinionated","gallery-title":"Cat Gallery","gallery-lounging":"Lounging Cats","label-couch":"Lounging on a couch","label-blanket":"Sleepy on a blanket","label-sun":"Stretching in the sun","gallery-playful":"Playful Cats","label-toy":"Playing with a toy","label-pounce":"Mid-pounce","label-wrestle":"Wrestling match","gallery-majestic":"Majestic Cats","label-regal":"Sitting regally","label-window":"Window gazing","label-fluffy":"Fluffy portrait","gallery-kittens":"Kittens","label-eyes":"Big eyes","label-basket":"Basket baby","label-yawn":"Big yawn","grid-title":"Cat Grid","why-title":"Why kyoCat Place?","why1-title":"Cats Everywhere","why1-desc":"No surface is left un-catted. Every corner, shelf, and windowsill has a feline occupant.","why2-title":"Cozy Vibes","why2-desc":"Warm blankets, soft purring, zero stress. The ultimate relaxation destination.","why3-title":"Cat Adoption Info","why3-desc":"Every cat deserves a loving home. Learn about our adoption partners and programs.","why4-title":"Community","why4-desc":"Connect with fellow cat enthusiasts. Share stories, photos, and endless cat memes.","visit-title":"Visit Us","visit-hours":"Open daily, because cats don\u2019t take days off.","visit-quote":"\u201CYou don\u2019t choose the cat. The cat chooses you.\u201D","footer":"Made with love and cat hair. &copy; 2026 kyoCat Place"};
+      if (currentLang && currentLang !== 'ja') setLang(currentLang);
+    }
+  </script>
+
+</body>
+</html>

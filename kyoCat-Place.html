@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>kyoCat Place - 猫の楽園</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;600;700;800&display=swap');
+
+    :root {
+      --bg: #fdf6f0;
+      --text: #3a2e2e;
+      --hero-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fdfcfb 100%);
+      --hero-title: #5a2d3e;
+      --hero-tagline: #7a4a5a;
+      --nav-bg: rgba(255,255,255,0.95);
+      --nav-text: #5a2d3e;
+      --nav-shadow: rgba(0,0,0,0.06);
+      --heading: #5a2d3e;
+      --subheading: #7a4a5a;
+      --intro-text: #6a4a4a;
+      --accent: #e8607c;
+      --accent-light: #f093a0;
+      --paw-color: #e8a0b0;
+      --card-bg: #fff;
+      --card-shadow: rgba(0,0,0,0.1);
+      --card-label: #7a4a5a;
+      --table-bg: #fff;
+      --table-border: #f5e6e9;
+      --table-hover: #fff5f7;
+      --why-text: #7a5a5a;
+      --visit-gradient: linear-gradient(135deg, #5a2d3e, #8a4a60);
+      --visit-text: #f0d0d8;
+      --visit-quote: #fce4ec;
+      --footer-bg: #3a1a2a;
+      --footer-text: #c09aa8;
+      --toggle-bg: rgba(0,0,0,0.1);
+      --toggle-hover: rgba(0,0,0,0.15);
+    }
+
+    [data-theme="dark"] {
+      --bg: #1a1218;
+      --text: #e8d8de;
+      --hero-gradient: linear-gradient(135deg, #3a1525 0%, #2a1020 50%, #1a1218 100%);
+      --hero-title: #f0a0b8;
+      --hero-tagline: #c08898;
+      --nav-bg: rgba(30,18,25,0.95);
+      --nav-text: #e8b0c0;
+      --nav-shadow: rgba(0,0,0,0.3);
+      --heading: #f0a0b8;
+      --subheading: #d090a0;
+      --intro-text: #c0a0a8;
+      --accent: #e8607c;
+      --accent-light: #d06080;
+      --paw-color: #6a3848;
+      --card-bg: #2a1a22;
+      --card-shadow: rgba(0,0,0,0.3);
+      --card-label: #c0a0a8;
+      --table-bg: #2a1a22;
+      --table-border: #3a2830;
+      --table-hover: #3a2530;
+      --why-text: #b898a0;
+      --visit-gradient: linear-gradient(135deg, #2a1020, #3a1830);
+      --visit-text: #c08898;
+      --visit-quote: #d8a0b0;
+      --footer-bg: #120a10;
+      --footer-text: #806070;
+      --toggle-bg: rgba(255,255,255,0.1);
+      --toggle-hover: rgba(255,255,255,0.15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.8;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    /* Toggle Buttons */
+    .toggle-group {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .theme-toggle,
+    .lang-toggle {
+      background: var(--toggle-bg);
+      border: none;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      font-size: 1.4rem;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+
+    .theme-toggle:hover,
+    .lang-toggle:hover {
+      background: var(--toggle-hover);
+      transform: scale(1.1);
+    }
+
+    .lang-toggle {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--nav-text);
+      font-family: 'Nunito', sans-serif;
+      letter-spacing: 0.5px;
+    }
+
+    .theme-toggle .icon-sun,
+    .theme-toggle .icon-moon { display: none; }
+
+    [data-theme="dark"] .theme-toggle .icon-sun { display: inline; }
+    [data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+    :not([data-theme="dark"]) .theme-toggle .icon-sun { display: none; }
+    :not([data-theme="dark"]) .theme-toggle .icon-moon { display: inline; }
+
+    /* Hero */
+    .hero {
+      background: var(--hero-gradient);
+      text-align: center;
+      padding: 80px 20px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: url('https://cataas.com/cat?width=1200&height=600') center/cover no-repeat;
+      opacity: 0.15;
+    }
+
+    [data-theme="dark"] .hero::before {
+      opacity: 0.08;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      color: var(--hero-title);
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 0 rgba(255,255,255,0.2);
+    }
+
+    .hero h1 span {
+      color: var(--accent);
+    }
+
+    .hero .tagline {
+      font-size: 1.4rem;
+      color: var(--hero-tagline);
+      font-style: italic;
+    }
+
+    .paw-divider {
+      text-align: center;
+      padding: 30px 0;
+      font-size: 1.5rem;
+      letter-spacing: 20px;
+      color: var(--paw-color);
+      user-select: none;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 20px;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--heading);
+      text-align: center;
+      margin-bottom: 30px;
+      transition: color 0.4s ease;
+    }
+
+    h2::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background: var(--accent);
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--subheading);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    p.section-intro {
+      text-align: center;
+      font-size: 1.1rem;
+      max-width: 700px;
+      margin: 0 auto 40px;
+      color: var(--intro-text);
+    }
+
+    /* Featured Cats Table */
+    .cat-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px var(--card-shadow);
+      background: var(--table-bg);
+      transition: background 0.4s ease;
+    }
+
+    .cat-table thead {
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      color: #fff;
+    }
+
+    .cat-table th {
+      padding: 16px 24px;
+      text-align: left;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.5px;
+    }
+
+    .cat-table td {
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--table-border);
+      font-size: 0.95rem;
+    }
+
+    .cat-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .cat-table tbody tr:hover {
+      background: var(--table-hover);
+    }
+
+    .cat-table .cat-name {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Gallery */
+    .gallery-section {
+      margin-bottom: 50px;
+    }
+
+    .gallery-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-bottom: 40px;
+    }
+
+    .gallery-card {
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px var(--card-shadow);
+      background: var(--card-bg);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.4s ease;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 8px 30px var(--card-shadow);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-card .card-label {
+      padding: 12px 16px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--card-label);
+      text-align: center;
+    }
+
+    /* Cat Grid */
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .cat-grid-item {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px var(--card-shadow);
+      transition: transform 0.3s ease;
+      position: relative;
+    }
+
+    .cat-grid-item:hover {
+      transform: scale(1.04);
+    }
+
+    .cat-grid-item img {
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Why Section */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .why-card {
+      background: var(--card-bg);
+      border-radius: 16px;
+      padding: 30px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      transition: transform 0.3s ease, background 0.4s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .why-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .why-icon {
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .why-card h4 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--heading);
+      margin-bottom: 6px;
+    }
+
+    .why-card p {
+      font-size: 0.95rem;
+      color: var(--why-text);
+    }
+
+    /* Visit / Footer */
+    .visit {
+      background: var(--visit-gradient);
+      color: #fff;
+      text-align: center;
+      padding: 60px 20px;
+      margin-top: 40px;
+    }
+
+    .visit h2 {
+      color: #fff;
+    }
+
+    .visit h2::after {
+      background: var(--accent-light);
+    }
+
+    .visit p {
+      font-size: 1.1rem;
+      color: var(--visit-text);
+      margin-bottom: 10px;
+    }
+
+    .visit .quote {
+      font-style: italic;
+      font-size: 1.2rem;
+      color: var(--visit-quote);
+      margin-top: 20px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      font-size: 0.9rem;
+      transition: background 0.4s ease, color 0.4s ease;
+    }
+
+    /* Nav */
+    nav {
+      background: var(--nav-bg);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px var(--nav-shadow);
+      transition: background 0.4s ease;
+    }
+
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      gap: 8px;
+      padding: 14px 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--nav-text);
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 30px;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+
+    nav a:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2.6rem; }
+      .gallery-row { grid-template-columns: 1fr; }
+      .cat-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: 1fr; }
+      nav ul { gap: 4px; }
+      nav a { padding: 6px 12px; font-size: 0.85rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero h1 { font-size: 2rem; }
+      .cat-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ── Music Player ── */
+    .music-btn {
+      background: var(--toggle-bg);
+      border: none;
+      border-radius: 50%;
+      width: 48px;
+      height: 48px;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .music-btn:hover { background: var(--toggle-hover); transform: scale(1.1); }
+    .music-btn.playing { animation: musicPulse 2.2s ease-in-out infinite; }
+    @keyframes musicPulse {
+      0%, 100% { box-shadow: 0 2px 10px rgba(0,0,0,0.15); }
+      50%       { box-shadow: 0 2px 18px var(--accent); }
+    }
+
+    .music-panel {
+      position: fixed;
+      top: 16px;
+      right: 76px;
+      z-index: 199;
+      background: var(--nav-bg);
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+      backdrop-filter: blur(18px);
+      width: 230px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      border: 1px solid rgba(200,160,180,0.2);
+      transition: background 0.4s ease;
+      animation: panelIn 0.2s ease;
+    }
+    @keyframes panelIn {
+      from { opacity: 0; transform: scale(0.92) translateX(8px); }
+      to   { opacity: 1; transform: scale(1)    translateX(0);   }
+    }
+    .music-panel.open { display: flex; }
+
+    .music-panel-title {
+      font-weight: 800;
+      color: var(--heading);
+      font-size: 0.9rem;
+      text-align: center;
+      font-family: 'Nunito', sans-serif;
+      letter-spacing: 0.4px;
+    }
+
+    .music-row { display: flex; align-items: center; gap: 8px; }
+
+    .play-pause-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 50%;
+      width: 38px;
+      height: 38px;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.2s, opacity 0.2s;
+    }
+    .play-pause-btn:hover { transform: scale(1.1); opacity: 0.88; }
+
+    .vol-icon { font-size: 0.9rem; flex-shrink: 0; user-select: none; }
+
+    #volumeSlider {
+      -webkit-appearance: none;
+      flex: 1;
+      height: 5px;
+      border-radius: 3px;
+      outline: none;
+      cursor: pointer;
+    }
+    #volumeSlider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent);
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    }
+    #volumeSlider::-moz-range-thumb {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: none;
+      cursor: pointer;
+    }
+
+    .music-divider {
+      border: none;
+      border-top: 1px solid var(--table-border);
+      margin: 0;
+    }
+
+    .music-onoff-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--card-label);
+      font-family: 'Nunito', sans-serif;
+    }
+
+    /* Toggle switch */
+    .m-switch { position: relative; width: 42px; height: 24px; flex-shrink: 0; }
+    .m-switch input { opacity: 0; width: 0; height: 0; position: absolute; }
+    .m-track {
+      position: absolute;
+      inset: 0;
+      background: #ccc;
+      border-radius: 24px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .m-track::before {
+      content: '';
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #fff;
+      border-radius: 50%;
+      top: 3px;
+      left: 3px;
+      transition: transform 0.3s;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.25);
+    }
+    .m-switch input:checked ~ .m-track { background: var(--accent); }
+    .m-switch input:checked ~ .m-track::before { transform: translateX(18px); }
+
+    .music-autoplay-note {
+      font-size: 0.7rem;
+      color: var(--card-label);
+      text-align: center;
+      opacity: 0.65;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Toggle Buttons -->
+  <div class="toggle-group">
+    <button class="theme-toggle" onclick="toggleTheme()" aria-label="テーマ切り替え">
+      <span class="icon-moon">&#127769;</span>
+      <span class="icon-sun">&#9728;&#65039;</span>
+    </button>
+    <button class="lang-toggle" onclick="toggleLang()" aria-label="言語切り替え">
+      <span id="lang-label">EN</span>
+    </button>
+    <button class="music-btn" id="musicBtn" onclick="toggleMusicPanel()" aria-label="音楽コントロール">&#127925;</button>
+  </div>
+
+  <!-- Music Panel -->
+  <div class="music-panel" id="musicPanel">
+    <div class="music-panel-title">&#127925; BGM</div>
+
+    <div class="music-row">
+      <button class="play-pause-btn" id="playPauseBtn" onclick="togglePlay()">&#9654;</button>
+      <span class="vol-icon">&#128266;</span>
+      <input type="range" id="volumeSlider" min="0" max="1" step="0.05" value="0.5" aria-label="音量">
+      <span class="vol-icon">&#128266;&#128266;</span>
+    </div>
+
+    <hr class="music-divider">
+
+    <div class="music-onoff-row">
+      <span>BGM ON / OFF</span>
+      <label class="m-switch" aria-label="音楽オン/オフ">
+        <input type="checkbox" id="musicEnabled" checked>
+        <div class="m-track"></div>
+      </label>
+    </div>
+
+    <p class="music-autoplay-note" id="autoplayNote" style="display:none;">
+      &#9432; ブラウザの制限により<br>クリックで再生を開始します
+    </p>
+  </div>
+
+  <!-- Background Audio -->
+  <audio id="bgMusic" loop preload="auto">
+    <source src="./audio/background.mp3" type="audio/mpeg">
+    <source src="./audio/background.ogg" type="audio/ogg">
+  </audio>
+
+  <!-- Hero -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>kyo<span>Cat</span> Place</h1>
+      <p class="tagline" data-i18n="tagline">すべての場所が、猫の居場所。</p>
+    </div>
+  </header>
+
+  <!-- Nav -->
+  <nav>
+    <ul>
+      <li><a href="#welcome" data-i18n="nav-welcome">ようこそ</a></li>
+      <li><a href="#featured" data-i18n="nav-featured">注目の猫</a></li>
+      <li><a href="#gallery" data-i18n="nav-gallery">ギャラリー</a></li>
+      <li><a href="#grid" data-i18n="nav-grid">猫グリッド</a></li>
+      <li><a href="#why" data-i18n="nav-why">kyoCatの魅力</a></li>
+      <li><a href="#visit" data-i18n="nav-visit">アクセス</a></li>
+    </ul>
+  </nav>
+
+  <!-- Welcome -->
+  <section id="welcome">
+    <h2 data-i18n="welcome-title">kyoCat Placeへようこそ</h2>
+    <p class="section-intro" data-i18n="welcome-intro">
+      kyoCat Placeは、猫好きのための究極の楽園です。愛らしい猫たちを眺めたり、
+      新しい毛むくじゃらの相棒を見つけたり、猫だらけの居心地の良い空間でくつろいだり
+      &mdash; ここはまさに、あなたのための場所です。
+    </p>
+  </section>
+
+  <div class="paw-divider">&#128062; &#128062; &#128062;</div>
+
+  <!-- Featured Cats -->
+  <section id="featured">
+    <h2 data-i18n="featured-title">注目の猫たち</h2>
+    <table class="cat-table">
+      <thead>
+        <tr>
+          <th data-i18n="th-name">名前</th>
+          <th data-i18n="th-breed">品種</th>
+          <th data-i18n="th-personality">性格</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="cat-name" data-i18n="cat1-name">もち</td>
+          <td data-i18n="cat1-breed">スコティッシュフォールド</td>
+          <td data-i18n="cat1-personality">眠りんぼう &amp; 甘えん坊</td>
+        </tr>
+        <tr>
+          <td class="cat-name" data-i18n="cat2-name">みかん</td>
+          <td data-i18n="cat2-breed">茶トラ</td>
+          <td data-i18n="cat2-personality">やんちゃ &amp; 食いしん坊</td>
+        </tr>
+        <tr>
+          <td class="cat-name" data-i18n="cat3-name">かげ</td>
+          <td data-i18n="cat3-breed">黒猫</td>
+          <td data-i18n="cat3-personality">ミステリアス &amp; 気品あり</td>
+        </tr>
+        <tr>
+          <td class="cat-name" data-i18n="cat4-name">ビスケット</td>
+          <td data-i18n="cat4-breed">ラグドール</td>
+          <td data-i18n="cat4-personality">もふもふ &amp; ドラマチック</td>
+        </tr>
+        <tr>
+          <td class="cat-name" data-i18n="cat5-name">ペッパー</td>
+          <td data-i18n="cat5-breed">ハチワレ</td>
+          <td data-i18n="cat5-personality">ツンデレ &amp; フォトジェニック</td>
+        </tr>
+        <tr>
+          <td class="cat-name" data-i18n="cat6-name">のり</td>
+          <td data-i18n="cat6-breed">シャム猫</td>
+          <td data-i18n="cat6-personality">おしゃべり &amp; 自己主張強め</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <div class="paw-divider">&#128062; &#128062; &#128062;</div>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <h2 data-i18n="gallery-title">猫ギャラリー</h2>
+
+    <div class="gallery-section">
+      <h3 data-i18n="gallery-lounging">くつろぎ猫</h3>
+      <div class="gallery-row">
+        <div class="gallery-card">
+          <img src="https://cataas.com/cat?width=800&height=480&_=1" alt="ソファでくつろぐ猫" loading="lazy">
+          <div class="card-label" data-i18n="label-couch">ソファでごろん</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://cataas.com/cat?width=800&height=480&_=2" alt="毛布の上の眠り猫" loading="lazy">
+          <div class="card-label" data-i18n="label-blanket">毛布でうとうと</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://cataas.com/cat?width=800&height=480&_=3" alt="日向で伸びる猫" loading="lazy">
+          <div class="card-label" data-i18n="label-sun">日向ぼっこ</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-section">
+      <h3 data-i18n="gallery-playful">遊び猫</h3>
+      <div class="gallery-row">
+        <div class="gallery-card">
+          <img src="https://cataas.com/cat?width=800&height=480&_=4" alt="おもちゃで遊ぶ猫" loading="lazy">
+          <div class="card-label" data-i18n="label-toy">おもちゃ大好き</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://cataas.com/cat?width=800&height=480&_=5" alt="飛びかかる子猫" loading="lazy">
+          <div class="card-label" data-i18n="label-pounce">ジャンプ！</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://cataas.com/cat?width=800&height=480&_=6" alt="じゃれ合う猫たち" loading="lazy">
+          <div class="card-label" data-i18n="label-wrestle">猫プロレス</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-section">
+      <h3 data-i18n="gallery-majestic">気品猫</h3>
+      <div class="gallery-row">
+        <div class="gallery-card">
+          <img src="https://cataas.com/cat?width=800&height=480&_=7" alt="堂々と座る猫" loading="lazy">
+          <div class="card-label" data-i18n="label-regal">王者の風格</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://cataas.com/cat?width=800&height=480&_=8" alt="窓の外を眺める猫" loading="lazy">
+          <div class="card-label" data-i18n="label-window">窓辺の哲学者</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://cataas.com/cat?width=800&height=480&_=9" alt="もふもふ猫のポートレート" loading="lazy">
+          <div class="card-label" data-i18n="label-fluffy">もふもふポートレート</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gallery-section">
+      <h3 data-i18n="gallery-kittens">子猫</h3>
+      <div class="gallery-row">
+        <div class="gallery-card">
+          <img src="https://cataas.com/cat?width=800&height=480&_=10" alt="大きな目の子猫" loading="lazy">
+          <div class="card-label" data-i18n="label-eyes">おめめキラキラ</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://cataas.com/cat?width=800&height=480&_=11" alt="かごの中の子猫" loading="lazy">
+          <div class="card-label" data-i18n="label-basket">かごの中のベビー</div>
+        </div>
+        <div class="gallery-card">
+          <img src="https://cataas.com/cat?width=800&height=480&_=12" alt="あくびする子猫" loading="lazy">
+          <div class="card-label" data-i18n="label-yawn">大あくび</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="paw-divider">&#128062; &#128062; &#128062;</div>
+
+  <!-- Cat Grid -->
+  <section id="grid">
+    <h2 data-i18n="grid-title">猫グリッド</h2>
+    <div class="cat-grid">
+      <div class="cat-grid-item"><img src="https://cataas.com/cat?width=300&height=300&_=13" alt="猫 1" loading="lazy"></div>
+      <div class="cat-grid-item"><img src="https://cataas.com/cat?width=300&height=300&_=14" alt="猫 2" loading="lazy"></div>
+      <div class="cat-grid-item"><img src="https://cataas.com/cat?width=300&height=300&_=15" alt="猫 3" loading="lazy"></div>
+      <div class="cat-grid-item"><img src="https://cataas.com/cat?width=300&height=300&_=16" alt="猫 4" loading="lazy"></div>
+      <div class="cat-grid-item"><img src="https://cataas.com/cat?width=300&height=300&_=17" alt="猫 5" loading="lazy"></div>
+      <div class="cat-grid-item"><img src="https://cataas.com/cat?width=300&height=300&_=18" alt="猫 6" loading="lazy"></div>
+      <div class="cat-grid-item"><img src="https://cataas.com/cat?width=300&height=300&_=19" alt="猫 7" loading="lazy"></div>
+      <div class="cat-grid-item"><img src="https://cataas.com/cat?width=300&height=300&_=20" alt="猫 8" loading="lazy"></div>
+      <div class="cat-grid-item"><img src="https://cataas.com/cat?width=300&height=300&_=21" alt="猫 9" loading="lazy"></div>
+    </div>
+  </section>
+
+  <div class="paw-divider">&#128062; &#128062; &#128062;</div>
+
+  <!-- Why -->
+  <section id="why">
+    <h2 data-i18n="why-title">kyoCat Placeの魅力</h2>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">&#128049;</div>
+        <div>
+          <h4 data-i18n="why1-title">猫だらけ</h4>
+          <p data-i18n="why1-desc">どこを見ても猫、猫、猫。すべての棚、窓辺、ソファに猫がいます。</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#128716;</div>
+        <div>
+          <h4 data-i18n="why2-title">癒しの空間</h4>
+          <p data-i18n="why2-desc">あたたかい毛布、やさしいゴロゴロ音、ストレスゼロ。究極のリラックス空間です。</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#128150;</div>
+        <div>
+          <h4 data-i18n="why3-title">里親募集</h4>
+          <p data-i18n="why3-desc">すべての猫に愛のある家庭を。里親プログラムについてご紹介します。</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">&#129309;</div>
+        <div>
+          <h4 data-i18n="why4-title">コミュニティ</h4>
+          <p data-i18n="why4-desc">猫好き仲間とつながろう。写真やエピソード、猫ミームを共有しましょう。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visit -->
+  <section class="visit" id="visit">
+    <h2 data-i18n="visit-title">アクセス</h2>
+    <p><strong>kyoCat Place</strong></p>
+    <p data-i18n="visit-hours">毎日営業中。猫に休日はありません。</p>
+    <p class="quote" data-i18n="visit-quote">「猫を選ぶのではない。猫があなたを選ぶのだ。」</p>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p data-i18n="footer">愛と猫毛でつくりました。 &copy; 2026 kyoCat Place</p>
+  </footer>
+
+  <script>
+    // Theme toggle
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      localStorage.setItem('kyocat-theme', isDark ? 'light' : 'dark');
+    }
+
+    const savedTheme = localStorage.getItem('kyocat-theme');
+    if (savedTheme === 'dark' || (!savedTheme && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      document.documentElement.setAttribute('data-theme', 'dark');
+    }
+
+    // Language translations
+    const translations = {
+      ja: {
+        "tagline": "すべての場所が、猫の居場所。",
+        "nav-welcome": "ようこそ",
+        "nav-featured": "注目の猫",
+        "nav-gallery": "ギャラリー",
+        "nav-grid": "猫グリッド",
+        "nav-why": "kyoCatの魅力",
+        "nav-visit": "アクセス",
+        "welcome-title": "kyoCat Placeへようこそ",
+        "welcome-intro": "kyoCat Placeは、猫好きのための究極の楽園です。愛らしい猫たちを眺めたり、新しい毛むくじゃらの相棒を見つけたり、猫だらけの居心地の良い空間でくつろいだり — ここはまさに、あなたのための場所です。",
+        "featured-title": "注目の猫たち",
+        "th-name": "名前",
+        "th-breed": "品種",
+        "th-personality": "性格",
+        "cat1-name": "もち",
+        "cat1-breed": "スコティッシュフォールド",
+        "cat1-personality": "眠りんぼう & 甘えん坊",
+        "cat2-name": "みかん",
+        "cat2-breed": "茶トラ",
+        "cat2-personality": "やんちゃ & 食いしん坊",
+        "cat3-name": "かげ",
+        "cat3-breed": "黒猫",
+        "cat3-personality": "ミステリアス & 気品あり",
+        "cat4-name": "ビスケット",
+        "cat4-breed": "ラグドール",
+        "cat4-personality": "もふもふ & ドラマチック",
+        "cat5-name": "ペッパー",
+        "cat5-breed": "ハチワレ",
+        "cat5-personality": "ツンデレ & フォトジェニック",
+        "cat6-name": "のり",
+        "cat6-breed": "シャム猫",
+        "cat6-personality": "おしゃべり & 自己主張強め",
+        "gallery-title": "猫ギャラリー",
+        "gallery-lounging": "くつろぎ猫",
+        "label-couch": "ソファでごろん",
+        "label-blanket": "毛布でうとうと",
+        "label-sun": "日向ぼっこ",
+        "gallery-playful": "遊び猫",
+        "label-toy": "おもちゃ大好き",
+        "label-pounce": "ジャンプ！",
+        "label-wrestle": "猫プロレス",
+        "gallery-majestic": "気品猫",
+        "label-regal": "王者の風格",
+        "label-window": "窓辺の哲学者",
+        "label-fluffy": "もふもふポートレート",
+        "gallery-kittens": "子猫",
+        "label-eyes": "おめめキラキラ",
+        "label-basket": "かごの中のベビー",
+        "label-yawn": "大あくび",
+        "grid-title": "猫グリッド",
+        "why-title": "kyoCat Placeの魅力",
+        "why1-title": "猫だらけ",
+        "why1-desc": "どこを見ても猫、猫、猫。すべての棚、窓辺、ソファに猫がいます。",
+        "why2-title": "癒しの空間",
+        "why2-desc": "あたたかい毛布、やさしいゴロゴロ音、ストレスゼロ。究極のリラックス空間です。",
+        "why3-title": "里親募集",
+        "why3-desc": "すべての猫に愛のある家庭を。里親プログラムについてご紹介します。",
+        "why4-title": "コミュニティ",
+        "why4-desc": "猫好き仲間とつながろう。写真やエピソード、猫ミームを共有しましょう。",
+        "visit-title": "アクセス",
+        "visit-hours": "毎日営業中。猫に休日はありません。",
+        "visit-quote": "「猫を選ぶのではない。猫があなたを選ぶのだ。」",
+        "footer": "愛と猫毛でつくりました。 &copy; 2026 kyoCat Place"
+      },
+      en: {
+        "tagline": "Where every corner is a cat corner.",
+        "nav-welcome": "Welcome",
+        "nav-featured": "Featured Cats",
+        "nav-gallery": "Gallery",
+        "nav-grid": "Cat Grid",
+        "nav-why": "Why kyoCat?",
+        "nav-visit": "Visit Us",
+        "welcome-title": "Welcome to kyoCat Place",
+        "welcome-intro": "kyoCat Place is the ultimate haven for cat lovers. Whether you're here to browse adorable felines, find your next furry companion, or simply bask in the cozy vibes of wall-to-wall cats — you've come to the right place.",
+        "featured-title": "Featured Cats",
+        "th-name": "Name",
+        "th-breed": "Breed",
+        "th-personality": "Personality",
+        "cat1-name": "Mochi",
+        "cat1-breed": "Scottish Fold",
+        "cat1-personality": "Sleepy & cuddly",
+        "cat2-name": "Tangerine",
+        "cat2-breed": "Orange Tabby",
+        "cat2-personality": "Chaotic & hungry",
+        "cat3-name": "Shadow",
+        "cat3-breed": "Black Shorthair",
+        "cat3-personality": "Mysterious & elegant",
+        "cat4-name": "Biscuit",
+        "cat4-breed": "Ragdoll",
+        "cat4-personality": "Fluffy & dramatic",
+        "cat5-name": "Pepper",
+        "cat5-breed": "Tuxedo",
+        "cat5-personality": "Sassy & photogenic",
+        "cat6-name": "Nori",
+        "cat6-breed": "Siamese",
+        "cat6-personality": "Vocal & opinionated",
+        "gallery-title": "Cat Gallery",
+        "gallery-lounging": "Lounging Cats",
+        "label-couch": "Lounging on a couch",
+        "label-blanket": "Sleepy on a blanket",
+        "label-sun": "Stretching in the sun",
+        "gallery-playful": "Playful Cats",
+        "label-toy": "Playing with a toy",
+        "label-pounce": "Mid-pounce",
+        "label-wrestle": "Wrestling match",
+        "gallery-majestic": "Majestic Cats",
+        "label-regal": "Sitting regally",
+        "label-window": "Window gazing",
+        "label-fluffy": "Fluffy portrait",
+        "gallery-kittens": "Kittens",
+        "label-eyes": "Big eyes",
+        "label-basket": "Basket baby",
+        "label-yawn": "Big yawn",
+        "grid-title": "Cat Grid",
+        "why-title": "Why kyoCat Place?",
+        "why1-title": "Cats Everywhere",
+        "why1-desc": "No surface is left un-catted. Every corner, shelf, and windowsill has a feline occupant.",
+        "why2-title": "Cozy Vibes",
+        "why2-desc": "Warm blankets, soft purring, zero stress. The ultimate relaxation destination.",
+        "why3-title": "Cat Adoption Info",
+        "why3-desc": "Every cat deserves a loving home. Learn about our adoption partners and programs.",
+        "why4-title": "Community",
+        "why4-desc": "Connect with fellow cat enthusiasts. Share stories, photos, and endless cat memes.",
+        "visit-title": "Visit Us",
+        "visit-hours": "Open daily, because cats don't take days off.",
+        "visit-quote": "\u201CYou don\u2019t choose the cat. The cat chooses you.\u201D",
+        "footer": "Made with love and cat hair. &copy; 2026 kyoCat Place"
+      }
+    };
+
+    let currentLang = localStorage.getItem('kyocat-lang') || 'ja';
+
+    function setLang(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      document.getElementById('lang-label').textContent = (lang === 'ja') ? 'EN' : 'JP';
+      var t = translations[lang];
+      var els = document.querySelectorAll('[data-i18n]');
+      for (var i = 0; i < els.length; i++) {
+        var key = els[i].getAttribute('data-i18n');
+        if (t[key] !== undefined) {
+          els[i].innerHTML = t[key];
+        }
+      }
+      localStorage.setItem('kyocat-lang', lang);
+    }
+
+    function toggleLang() {
+      var next = (currentLang === 'ja') ? 'en' : 'ja';
+      setLang(next);
+    }
+
+    // Apply saved language on load
+    if (currentLang && currentLang !== 'ja') {
+      setLang(currentLang);
+    }
+
+    // ── Music Player ──────────────────────────────────────────────────────────
+    (function () {
+      var audio          = document.getElementById('bgMusic');
+      var playBtn        = document.getElementById('playPauseBtn');
+      var volSlider      = document.getElementById('volumeSlider');
+      var enabledToggle  = document.getElementById('musicEnabled');
+      var panel          = document.getElementById('musicPanel');
+      var musicBtn       = document.getElementById('musicBtn');
+      var autoplayNote   = document.getElementById('autoplayNote');
+
+      var isPlaying    = false;
+      var panelOpen    = false;
+
+      // Restore saved preferences (default volume = 0.5, default enabled = true)
+      var savedVol     = parseFloat(localStorage.getItem('kyocat-music-vol') || '0.5');
+      var savedEnabled = localStorage.getItem('kyocat-music-enabled') !== 'false';
+
+      audio.volume        = savedVol;
+      volSlider.value     = savedVol;
+      enabledToggle.checked = savedEnabled;
+      updateSliderTrack();
+
+      // Try autoplay on load
+      if (savedEnabled) {
+        audio.play().then(function () {
+          setPlaying(true);
+        }).catch(function () {
+          // Browser blocked autoplay — show hint
+          setPlaying(false);
+          autoplayNote.style.display = 'block';
+        });
+      }
+
+      // ── helpers ──
+      function setPlaying(state) {
+        isPlaying = state;
+        playBtn.innerHTML = isPlaying ? '&#9646;&#9646;' : '&#9654;';
+        musicBtn.classList.toggle('playing', isPlaying);
+      }
+
+      function updateSliderTrack() {
+        var pct = Math.round(volSlider.value * 100);
+        volSlider.style.background =
+          'linear-gradient(to right, #e8607c 0%, #e8607c ' + pct + '%, #ccc ' + pct + '%, #ccc 100%)';
+      }
+
+      // ── Panel toggle ──
+      window.toggleMusicPanel = function () {
+        panelOpen = !panelOpen;
+        panel.classList.toggle('open', panelOpen);
+      };
+
+      // Close panel when clicking outside
+      document.addEventListener('click', function (e) {
+        if (panelOpen && !panel.contains(e.target) && !musicBtn.contains(e.target)) {
+          panelOpen = false;
+          panel.classList.remove('open');
+        }
+      });
+
+      // ── Play / Pause ──
+      window.togglePlay = function () {
+        if (isPlaying) {
+          audio.pause();
+          setPlaying(false);
+        } else {
+          audio.play().then(function () {
+            setPlaying(true);
+            autoplayNote.style.display = 'none';
+            // Sync the ON/OFF toggle
+            enabledToggle.checked = true;
+            localStorage.setItem('kyocat-music-enabled', 'true');
+          });
+        }
+      };
+
+      // ── Volume slider ──
+      volSlider.addEventListener('input', function () {
+        var vol = parseFloat(this.value);
+        audio.volume = vol;
+        localStorage.setItem('kyocat-music-vol', vol);
+        updateSliderTrack();
+        // Start playback if user raises volume while paused & enabled
+        if (vol > 0 && !isPlaying && enabledToggle.checked) {
+          audio.play().then(function () { setPlaying(true); });
+        }
+      });
+
+      // ── ON / OFF toggle ──
+      enabledToggle.addEventListener('change', function () {
+        localStorage.setItem('kyocat-music-enabled', this.checked);
+        if (this.checked) {
+          audio.play().then(function () {
+            setPlaying(true);
+            autoplayNote.style.display = 'none';
+          });
+        } else {
+          audio.pause();
+          setPlaying(false);
+        }
+      });
+
+      // Keep slider gradient in sync with dark/light theme changes
+      new MutationObserver(updateSliderTrack)
+        .observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    })();
+  </script>
+
+</body>
+</html>
